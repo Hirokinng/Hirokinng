@@ -34,6 +34,18 @@ Sistema de seguimiento de productos con consultas automatizadas, histórico de p
 
 **Aspectos técnicos:** automatización de tareas, integración entre servicios, persistencia, autenticación y pruebas automatizadas.
 
+### Agentes de IA con verificación determinista
+
+**Proyectos personales · Repositorios privados**  
+**Tecnologías:** C# · .NET / ASP.NET Core · SQLite · LLM compatibles con OpenAI (Groq, Ollama) · Claude Code
+
+Dos agentes construidos sin frameworks de agentes, con el mismo principio: **el modelo propone, el código decide**. Cada respuesta del LLM pasa por un validador determinista y se audita paso a paso.
+
+- **Investigador de pedidos:** analiza reclamos de clientes (doble cobro, reembolsos) consultando pagos, devoluciones y eventos del procesador en modo solo lectura. El veredicto lo calcula el código; importa datos reales desde CSV y Stripe (modo de prueba) y se evalúa contra casos etiquetados y una línea base sin LLM.
+- **Agente de tickets:** convierte issues de GitHub escritos por usuarios en cambios de código verificados. Un LLM hace el triaje, Claude Code implementa en una rama aislada y una política fija (pruebas, prueba de regresión, tamaño, secretos) decide si el cambio queda listo como PR en borrador. Nunca fusiona.
+
+**Aspectos técnicos:** bucles de *tool calling* hechos a mano, validación y auditoría, evaluación con datos reales, integración con GitHub y medidas de seguridad frente a texto no confiable.
+
 ### Zaiko · Gestión inteligente de inventarios y demanda
 
 **Proyecto colaborativo · Equipo liderado por CEJASS**  
@@ -46,11 +58,11 @@ Participación transversal en el desarrollo de una plataforma orientada al contr
 ### [Gestor de Tracks](https://github.com/Hirokinng/gestor-de-tracks) · Biblioteca de producción musical
 
 **Proyecto personal · Código público**  
-**Tecnologías:** Electron · JavaScript · Express · SQLite
+**Tecnologías:** Electron · JavaScript · Express · SQLite · .NET MAUI (Android)
 
-Aplicación de escritorio para Windows destinada a organizar sesiones musicales, asociar archivos de audio, registrar el estado de producción y consultar una biblioteca local sin depender de una conexión permanente a internet.
+Aplicación de escritorio para Windows destinada a organizar sesiones musicales, asociar archivos de audio, registrar el estado de producción y consultar una biblioteca local sin depender de una conexión permanente a internet. Cuenta con una versión móvil para Android que usa el mismo esquema de biblioteca.
 
-**Aspectos técnicos:** interfaz de escritorio, API local, persistencia de datos, pruebas y distribución mediante instalador.
+**Aspectos técnicos:** interfaz de escritorio y móvil, API local, persistencia de datos, pruebas y distribución mediante instalador y APK compilado con GitHub Actions.
 
 [Ver código y versiones](https://github.com/Hirokinng/gestor-de-tracks) · [Releases](https://github.com/Hirokinng/gestor-de-tracks/releases)
 
@@ -62,9 +74,10 @@ Aplicación de escritorio para Windows destinada a organizar sesiones musicales,
 | :--- | :--- |
 | **Lenguajes** | C#, TypeScript, JavaScript, Python, C++ |
 | **Backend y APIs** | .NET / ASP.NET Core, Node.js, Express, REST |
-| **Frontend y escritorio** | React, HTML, CSS, Electron |
+| **Frontend, escritorio y móvil** | React, HTML, CSS, Electron, .NET MAUI |
 | **Bases de datos** | PostgreSQL, MySQL, SQLite, SQL Server |
 | **Cloud y automatización** | Cloudflare Workers, Supabase, GitHub Actions |
+| **IA aplicada** | Agentes con *tool calling*, LLM (Groq, Ollama), Claude Code, evaluación y validación de respuestas |
 | **Desarrollo** | Git, GitHub, Visual Studio, pruebas automatizadas, diseño por capas |
 | **Entorno empresarial** | Microsoft Dynamics 365 |
 
